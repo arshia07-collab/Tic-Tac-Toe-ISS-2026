@@ -1,0 +1,265 @@
+/* lobby.css — turquoise theme, vertical list layout */
+
+body { padding: 0; overflow-x: hidden; }
+
+/* ── Topbar ─────────────────────────────────────────────────── */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 40px; border-bottom: 1px solid var(--border); gap: 16px;
+  background: rgba(8,22,32,0.8); backdrop-filter: blur(12px);
+  position: sticky; top: 0; z-index: 10;
+}
+.logo { font-family: var(--sans); font-size: 1.2rem; font-weight: 800; letter-spacing: -0.5px; }
+.topbar-nav { display: flex; gap: 4px; }
+.nav-link {
+  font-family: var(--mono); font-size: 11px; color: var(--muted);
+  text-decoration: none; padding: 6px 14px; border-radius: 6px;
+  border: 1px solid transparent; transition: color 0.2s, border-color 0.2s; letter-spacing: 0.5px;
+}
+.nav-link:hover  { color: var(--text); border-color: var(--border); }
+.nav-link.active { color: var(--accent); border-color: var(--accent); }
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.uid-label { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.topbar-user { display: flex; align-items: center; gap: 12px; }
+.user-pill { display: flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.user-dot { width:7px; height:7px; border-radius:50%; background:var(--accent); animation:pulse 1.5s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* ── Layout ─────────────────────────────────────────────────── */
+.main-layout {
+  display: flex; min-height: calc(100vh - 57px); overflow: hidden;
+  position: relative;
+}
+.left-area { flex: 1; padding: 32px 28px; transition: filter 0.35s ease; min-width: 0; }
+.left-area.blurred { filter: blur(5px); pointer-events: none; }
+
+/* ── Section header ─────────────────────────────────────────── */
+.section-label {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 11px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px;
+}
+.dot-live {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.section-sub {
+  font-family: var(--mono); font-size: 10px; color: var(--muted);
+  margin-bottom: 24px; letter-spacing: 0.5px; opacity: 0.7;
+}
+
+/* ── Player list (vertical cards) ───────────────────────────── */
+.player-list {
+  display: flex; flex-direction: column; gap: 10px; max-width: 520px;
+}
+.empty-msg { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+.player-row {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px 22px;
+  cursor: pointer; transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+  animation: fadeUp 0.3s ease both;
+  position: relative; overflow: hidden;
+}
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+
+.player-row::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px; background: var(--accent); border-radius: 3px 0 0 3px;
+  opacity: 0; transition: opacity 0.2s;
+}
+.player-row:hover:not(.is-me)::before { opacity: 1; }
+.player-row:hover:not(.is-me) {
+  border-color: rgba(0,184,217,0.4);
+  transform: translateX(4px);
+  box-shadow: 0 0 22px rgba(0,184,217,0.1), -4px 0 16px rgba(0,184,217,0.08);
+}
+.player-row.is-me { opacity: 0.5; cursor: default; }
+
+.row-avatar {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--border), rgba(0,184,217,0.15));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 13px; font-weight: 700;
+  color: var(--accent); flex-shrink: 0;
+  border: 1px solid rgba(0,184,217,0.2);
+  box-shadow: 0 0 12px rgba(0,184,217,0.1);
+}
+.row-info { flex: 1; min-width: 0; }
+.row-name {
+  font-family: var(--sans); font-size: 15px; font-weight: 700;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  margin-bottom: 2px; color: var(--text);
+}
+.row-uid {
+  font-family: var(--mono); font-size: 11px; font-weight: 400;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  color: var(--muted); margin-bottom: 4px;
+}
+.row-meta { display: flex; gap: 10px; align-items: center; }
+.row-elo { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+.row-rank { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.row-you { font-family: var(--mono); font-size: 9px; color: var(--muted); letter-spacing: 1px; }
+
+.row-action { flex-shrink: 0; }
+.challenge-btn {
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  color: var(--accent); background: rgba(0,184,217,0.08);
+  border: 1px solid rgba(0,184,217,0.25); border-radius: 8px;
+  padding: 7px 14px; cursor: pointer; transition: all 0.2s;
+  letter-spacing: 0.5px; white-space: nowrap;
+}
+.challenge-btn:hover {
+  background: rgba(0,184,217,0.18);
+  box-shadow: 0 0 16px rgba(0,184,217,0.25);
+  border-color: var(--accent);
+}
+
+/* ── Right side challenge panel — wider ─────────────────────── */
+.side-panel {
+  width: 0; overflow: hidden;
+  background: var(--surface); border-left: 1px solid var(--border);
+  transition: width 0.35s cubic-bezier(0.4,0,0.2,1);
+  flex-shrink: 0; display: flex; flex-direction: column;
+  position: relative;
+}
+.side-panel.open { width: 400px; }
+
+.panel-header {
+  padding: 20px 24px 16px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+  background: rgba(0,184,217,0.03);
+}
+.panel-title { font-family: var(--sans); font-size: 13px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+.panel-close { background:none; border:none; color:var(--muted); cursor:pointer; font-size:16px; padding:2px 6px; transition:color 0.2s; line-height:1; }
+.panel-close:hover { color: var(--red); }
+
+.panel-body { padding: 28px 24px; display: flex; flex-direction: column; gap: 20px; flex: 1; overflow-y: auto; }
+
+/* Opponent profile inside panel */
+.panel-opponent-card {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  padding: 28px 20px; background: rgba(0,184,217,0.04);
+  border: 1px solid rgba(0,184,217,0.12); border-radius: 12px;
+  text-align: center;
+}
+.panel-opp-avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--border), rgba(0,184,217,0.2));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 26px; font-weight: 700;
+  color: var(--accent); border: 2px solid rgba(0,184,217,0.25);
+  box-shadow: 0 0 24px rgba(0,184,217,0.18);
+}
+.panel-opp-uid { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+.panel-opp-name { font-family: var(--sans); font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.panel-opp-elo {
+  font-family: var(--mono); font-size: 14px; font-weight: 700;
+  color: var(--accent); letter-spacing: 1px;
+}
+.panel-opp-rank {
+  font-family: var(--mono); font-size: 13px; color: var(--muted);
+  background: rgba(0,184,217,0.07); border: 1px solid rgba(0,184,217,0.15);
+  padding: 3px 12px; border-radius: 20px; margin-top: 2px;
+}
+
+.panel-vs { font-family: var(--sans); font-size: 1.8rem; font-weight: 800; color: var(--border); text-align: center; letter-spacing: 4px; }
+
+.panel-my-card {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px; background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border); border-radius: 10px;
+}
+.panel-my-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--border); display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--muted); flex-shrink: 0;
+}
+.panel-my-uid { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.panel-my-label { font-family: var(--mono); font-size: 10px; color: var(--muted); opacity: 0.6; }
+
+.panel-actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+.panel-send-btn {
+  width: 100%; padding: 13px;
+  background: linear-gradient(135deg, rgba(0,184,217,0.2), rgba(0,100,180,0.15));
+  color: var(--accent); border: 1px solid rgba(0,184,217,0.35); border-radius: 10px;
+  font-family: var(--mono); font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s; letter-spacing: 1px;
+}
+.panel-send-btn:hover { background: rgba(0,184,217,0.3); box-shadow: 0 0 20px rgba(0,184,217,0.25); border-color: var(--accent); }
+.panel-cancel-btn {
+  width: 100%; padding: 10px;
+  background: transparent; color: var(--muted);
+  border: 1px solid var(--border); border-radius: 10px;
+  font-family: var(--mono); font-size: 11px; cursor: pointer; transition: all 0.2s;
+}
+.panel-cancel-btn:hover { border-color: var(--red); color: var(--red); }
+
+.panel-empty {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 12px; padding: 40px 20px; text-align: center;
+}
+.panel-empty-icon { font-size: 2.5rem; opacity: 0.4; }
+.panel-empty-text { font-family: var(--mono); font-size: 11px; color: var(--muted); line-height: 1.7; letter-spacing: 0.5px; }
+
+/* ── Challenge received overlay ─────────────────────────────── */
+.overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0); backdrop-filter: blur(0px);
+  z-index: 100; align-items: center; justify-content: center;
+  transition: background 0.3s, backdrop-filter 0.3s;
+}
+.overlay.visible {
+  display: flex; background: rgba(0,0,0,0.8); backdrop-filter: blur(12px);
+}
+.popup {
+  background: rgba(8,22,32,0.9); backdrop-filter: blur(20px);
+  border: 1px solid rgba(0,184,217,0.3); border-radius: 18px;
+  padding: 36px 32px; width: 340px; text-align: center;
+  box-shadow: 0 0 60px rgba(0,184,217,0.2), 0 30px 80px rgba(0,0,0,0.5);
+  transform: scale(0.82); opacity: 0;
+  transition: transform 0.28s cubic-bezier(0.175,0.885,0.32,1.275), opacity 0.22s;
+}
+.overlay.visible .popup { transform: scale(1); opacity: 1; }
+.popup-icon { font-size: 2.2rem; margin-bottom: 12px; }
+.popup h2 { font-family: var(--sans); font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; }
+.popup p { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 24px; }
+
+/* Centered accept/decline buttons */
+.popup-btns {
+  display: flex; gap: 12px;
+  justify-content: center; align-items: center;
+}
+.popup-btns .btn-primary,
+.popup-btns .btn-ghost {
+  flex: 1; max-width: 130px;
+  text-align: center; justify-content: center;
+}
+
+/* ── Accepted loader ────────────────────────────────────────── */
+.popup-loader { margin-top: 20px; }
+.loader-bar {
+  width: 100%; height: 3px; background: rgba(0,184,217,0.15);
+  border-radius: 2px; overflow: hidden;
+}
+.loader-fill {
+  height: 100%; width: 0%;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(0,184,217,0.6);
+  border-radius: 2px;
+  animation: fillBar 2s ease forwards;
+}
+@keyframes fillBar { from { width: 0% } to { width: 100% } }
+
+/* ── Toast ──────────────────────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: var(--surface); border: 1px solid var(--accent);
+  color: var(--accent); font-family: var(--mono); font-size: 12px;
+  padding: 10px 24px; border-radius: 8px; pointer-events: none;
+  opacity: 0; transition: opacity 0.3s; z-index: 200; white-space: nowrap;
+}
+.toast.show { opacity: 1; }

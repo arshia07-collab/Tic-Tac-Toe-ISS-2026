@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Arena — Lobby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="stylesheet" href="/static/css/lobby.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="logo">Tic<span class="accent">·</span>Tac<span class="accent">·</span>Toe</div>
+    <nav class="topbar-nav">
+      <a href="/lobby"       class="nav-link active">Lobby</a>
+      <a href="/leaderboard" class="nav-link">Leaderboard</a>
+    </nav>
+    <div class="topbar-user">
+      <div class="user-dot"></div>
+      <span class="uid-label" id="my-uid">—</span>
+      <button class="btn-ghost" id="btn-logout">Sign out</button>
+    </div>
+  </div>
+
+  <div class="main-layout">
+
+    <!-- Left: player list -->
+    <div class="left-area" id="left-area">
+      <div class="section-label">
+        <div class="dot-live"></div>
+        online players
+      </div>
+      <p class="section-sub">click a player to open the challenge panel →</p>
+      <div class="player-list" id="player-list">
+        <p class="empty-msg">connecting...</p>
+      </div>
+    </div>
+
+    <!-- Right: sliding challenge panel -->
+    <div class="side-panel" id="side-panel">
+      <div class="panel-header">
+        <div class="panel-title">⚔️ Challenge</div>
+        <button class="panel-close" id="panel-close">✕</button>
+      </div>
+
+      <!-- Empty state -->
+      <div class="panel-empty" id="panel-empty">
+        <div class="panel-empty-icon">👾</div>
+        <div class="panel-empty-text">select a player<br>from the list to challenge</div>
+      </div>
+
+      <!-- Opponent details (hidden until player selected) -->
+      <div class="panel-body hidden" id="panel-body">
+        <div class="panel-opponent-card">
+          <div class="panel-opp-avatar" id="panel-opp-avatar">?</div>
+          <div class="panel-opp-name" id="panel-opp-name">—</div>
+          <div class="panel-opp-uid" id="panel-opp-uid">—</div>
+          <div class="panel-opp-elo" id="panel-opp-elo">ELO —</div>
+          <div class="panel-opp-rank" id="panel-opp-rank"></div>
+        </div>
+
+        <div class="panel-vs">VS</div>
+
+        <div class="panel-my-card">
+          <div class="panel-my-avatar" id="panel-my-avatar">?</div>
+          <div>
+            <div class="panel-my-uid" id="panel-my-uid">—</div>
+            <div class="panel-my-label">YOU</div>
+          </div>
+        </div>
+
+        <div class="panel-actions">
+          <button class="panel-send-btn" id="panel-send-btn">⚔️ Send Challenge</button>
+          <button class="panel-cancel-btn" id="panel-cancel-btn">✕ Cancel</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Challenge received popup -->
+  <div class="overlay" id="challenge-overlay">
+    <div class="popup" id="popup-inner">
+      <div id="popup-challenge">
+        <div class="popup-icon">⚔️</div>
+        <h2>Challenge!</h2>
+        <p id="challenge-text">wants to play Tic-Tac-Toe</p>
+        <div class="popup-btns">
+          <button class="btn-primary" id="btn-accept">Accept</button>
+          <button class="btn-ghost"   id="btn-decline">Decline</button>
+        </div>
+      </div>
+      <div id="popup-accepted" class="hidden">
+        <div class="popup-icon">🎮</div>
+        <h2>Challenge Accepted!</h2>
+        <p id="accepted-text">is ready to play. Starting match...</p>
+        <div class="popup-loader">
+          <div class="loader-bar"><div class="loader-fill"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/js/websocket.js"></script>
+  <script src="/static/js/lobby.js"></script>
+</body>
+</html>

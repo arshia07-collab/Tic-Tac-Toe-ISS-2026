@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Arena — Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="stylesheet" href="/static/css/game.css">
+</head>
+<body>
+
+  <div class="game-wrap">
+
+    <!-- Left player (X) -->
+    <div class="player-side left" id="side-x">
+      <span class="player-mark x-color">X</span>
+      <span class="player-name" id="label-x">—</span>
+      <span class="player-you-tag hidden" id="you-x">YOU</span>
+    </div>
+
+    <!-- Center: title + turn bar + board -->
+    <div class="center-col">
+      <div class="game-title">Tic<span class="accent">·</span>Tac<span class="accent">·</span>Toe</div>
+      <div class="turn-bar" id="turn-bar">connecting...</div>
+      <div class="board" id="board">
+        <!-- 9 cells injected by game.js -->
+      </div>
+    </div>
+
+    <!-- Right player (O) -->
+    <div class="player-side right" id="side-o">
+      <span class="player-mark o-color">O</span>
+      <span class="player-name" id="label-o">—</span>
+      <span class="player-you-tag hidden" id="you-o">YOU</span>
+    </div>
+
+    <!-- Bottom: status + back -->
+    <div class="bottom-row">
+      <div class="game-status" id="game-status"></div>
+      <button class="btn-ghost back-btn hidden" id="btn-back">← back to lobby</button>
+    </div>
+
+  </div>
+
+  <script src="/static/js/websocket.js"></script>
+  <script src="/static/js/game.js"></script>
+
+</body>
+</html>

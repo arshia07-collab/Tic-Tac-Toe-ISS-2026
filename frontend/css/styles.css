@@ -1,0 +1,80 @@
+/* ─────────────────────────────────────────────────────────────
+   styles.css  —  shared CSS variables + resets + utilities
+   Turquoise/teal theme leaning blue
+   ───────────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:      #040d12;
+  --surface: #081620;
+  --border:  #0d2e42;
+  --accent:  #00b8d9;
+  --green:   #00b8d9;
+  --red:     #ff4757;
+  --yellow:  #00e5ff;
+  --text:    #c8eaf5;
+  --muted:   #3d6e85;
+  --mono:    'Space Mono', monospace;
+  --sans:    'Syne', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  min-height: 100vh;
+}
+
+/* Dot-matrix grid on all pages */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body > * { position: relative; z-index: 1; }
+
+/* ── Shared button styles ──────────────────────────────────── */
+
+.btn-primary {
+  padding: 10px 16px;
+  background: var(--accent);
+  color: #040d12;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover {
+  background: #00d9ff;
+  box-shadow: 0 0 18px rgba(0, 184, 217, 0.45);
+}
+
+.btn-ghost {
+  padding: 8px 18px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+.accent { color: var(--accent); }
+.hidden { display: none !important; }

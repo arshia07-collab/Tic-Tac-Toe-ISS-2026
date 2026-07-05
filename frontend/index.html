@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Arena — Identity Verification</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="stylesheet" href="/static/css/login.css">
+</head>
+<body>
+
+<div class="floaters" id="floaters"></div>
+
+<div class="biometric-label">// BIOMETRIC AUTHENTICATION</div>
+
+<div class="game-heading">
+  <span class="x-mark">X</span><span class="dash">—</span>
+  TIC&nbsp;TAC&nbsp;TOE
+  <span class="dash">—</span><span class="o-mark">O</span>
+</div>
+
+<div class="card">
+
+  <div class="header">
+    <h1>Identity Verification</h1>
+    <p class="subtitle">LOOK INTO THE CAMERA TO AUTHENTICATE</p>
+  </div>
+
+  <div class="cam-section">
+    <div class="cam-corners">
+      <div class="cam-corner tl"></div>
+      <div class="cam-corner tr"></div>
+      <div class="cam-corner bl"></div>
+      <div class="cam-corner br"></div>
+    </div>
+
+    <div class="scan-line" id="scanLine"></div>
+
+    <div class="cam-wrap" id="camWrap">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="canvas"></canvas>
+
+      <div class="scan-overlay" id="scanOverlay">
+        <div class="spinner"></div>
+        <div class="scan-text">SCANNING...</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-bottom">
+    <div class="status ready" id="status">
+      <div class="dot"></div>
+      <span id="statusText">Waiting for camera...</span>
+    </div>
+
+    <button id="captureBtn" disabled>[ Verify Identity ]</button>
+
+    <p class="footer-note">
+      Password login is disabled — facial recognition only
+    </p>
+  </div>
+
+</div>
+
+<script src="/static/js/login.js"></script>
+
+</body>
+</html>
